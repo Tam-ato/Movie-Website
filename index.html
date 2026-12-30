@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Shelf</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro">
+    <div id="collage"></div>
+    <div class="intro-card">
+      <p>ようこそ</p>
+      <h1>Anime Shelf</h1>
+      <p>Discover what’s trending, meet the characters and keep your own watchlist.</p>
+      <button id="enter">Start exploring</button>
+    </div>
+  </div>
+  <nav class="sidebar">
+    <a href="#home"><i>⌂</i><span>Home</span></a>
+    <a href="#characters"><i>☺</i><span>Characters</span></a>
+    <a href="#dashboard"><i>▦</i><span>Dashboard</span></a>
+    <a href="#watchlist"><i>♡</i><span>Watchlist</span></a>
+    <a href="#login" class="bottom" id="login-link"><i>◉</i><span>Login</span></a>
+    <a href="#logout"><i>⏻</i><span>Sign out</span></a>
+  </nav>
+  <main>
+    <section class="hero" data-view="home">
+      <div class="glass">
+        <h1 id="title"></h1>
+        <p id="info"></p>
+        <div class="controls">
+          <span id="hero-actions" hidden>
+            <button id="hero-watch">▶ Watch</button>
+            <button id="hero-more">Details</button>
+          </span>
+          <button id="prev" aria-label="Previous">‹</button>
+          <button id="next" aria-label="Next">›</button>
+        </div>
+      </div>
+    </section>
+    <section class="row" data-view="home">
+      <h2>Continue watching</h2>
+      <div class="track" id="continue"></div>
+    </section>
+    <section class="row" data-view="home">
+      <h2>What’s your mood?</h2>
+      <div class="moods" id="moods"></div>
+      <div class="track" id="mood-results"></div>
+    </section>
+    <section class="row" data-view="home">
+      <h2>Top 10 by score</h2>
+      <div class="track" id="top"></div>
+    </section>
+    <section class="row" data-view="home">
+      <h2>Trending now</h2>
+      <p id="status">Loading…</p>
+      <div class="track" id="trending"></div>
+    </section>
+    <section class="row" data-view="home">
+      <h2>Browse</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search by title" aria-label="Search by title">
+        <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+        <select id="sort" aria-label="Sort"><option value="high">Highest rated</option><option value="low">Lowest rated</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="pages" id="pages"></div>
+    </section>
+    <section class="row" id="characters" data-view="characters">
+      <form id="anime-form" class="filters">
+        <input id="anime-name" value="Chainsaw Man" aria-label="Anime name">
+        <button>Show characters</button>
+      </form>
+      <p id="char-status"></p>
+      <div id="profile"></div>
+      <div id="thumbs" class="track"></div>
+    </section>
+    <section class="row" data-view="watchlist">
+      <h2>Your watchlist</h2>
+      <div class="grid" id="watchlist"></div>
+    </section>
+    <section class="row" data-view="dashboard">
+      <h2 id="hello">Dashboard</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="row" data-view="login">
+      <form class="box" id="auth" novalidate>
+        <h2 id="auth-title">Log in</h2>
+        <input name="email" type="email" placeholder="Email" aria-label="Email">
+        <input name="password" type="password" placeholder="Password (6+ characters)" aria-label="Password">
+        <p id="auth-error" role="alert"></p>
+        <button id="auth-button">Log in</button>
+        <a id="auth-switch" href="#signup">Create an account</a>
+      </form>
+    </section>
+    <section class="row box" data-view="error">
+      <h2>404: this page got isekai’d</h2>
+      <p>The page you asked for doesn’t exist.</p>
+      <a href="#home">Back to home</a>
+    </section>
+    <footer>
+      <p>Anime Shelf · A student project · Data from AniList</p>
+    </footer>
+  </main>
+  <dialog id="modal"></dialog>
+  <script src="script.js"></script>
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
